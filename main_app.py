@@ -17,7 +17,7 @@ class CreateArticle(BaseModel):
     title: str = Field(min_length=5)
     content: str = Field(min_length=10)
 
-@app.get('/users/{user_id}')
+@app.get('/users/{user_id}')    
 def get_user_id(user_id: int):
     cache_key = f'user:{user_id}'
     cached = redis_client.get(cache_key)
@@ -35,4 +35,3 @@ def get_user_id(user_id: int):
             print('Взяли из БД и добавили в память')
             return user_data
 
-            
